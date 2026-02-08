@@ -1,0 +1,50 @@
+# Godot 4+ specific ignores
+.godot/
+export.cfg
+export_presets.cfg
+
+# Imported resources (changes based on settings)
+*.import
+
+# Godot 4+ feature: .godot/ directory
+.godot/
+
+# Build artifacts
+android/build/
+android/.gradle/
+android/.idea/
+*.apk
+*.aab
+
+# Export templates
+export_templates/
+
+# Mono files
+.mono/
+*.csproj
+*.sln
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+[Tt]humbs.db
+*.swp
+*~
+
+# Editor files
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+
+# Don't ignore project.godot and README.md
+!project.godot
+!README.md
