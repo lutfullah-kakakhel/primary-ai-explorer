@@ -1,79 +1,72 @@
 extends Control
-
-@onready var chapter_title = $Container/Header/ChapterTitle
-@onready var subunits_list = $Container/CenterContainer/SubunitsList
-@onready var back_button = $Container/Footer/BackButton
-@onready var progress_bar = $Container/Header/ProgressBar
-@onready var progress_label = $Container/Header/ProgressLabel
-
-var chapter_number = 1
-var chapter_name = ""
-var subunits = []
+# ChapterOverview.gd - Shows all sub-units for a chapter
 
 func _ready():
-	back_button.pressed.connect(_on_back_pressed)
-	update_display()
-
-func set_chapter_data(chapter_num: int, name: String, subunit_list: Array):
-	chapter_number = chapter_num
-	chapter_name = name
-	subunits = subunit_list
-	update_display()
-
-func update_display():
-	chapter_title.text = chapter_name
+	$Container/Footer/BackButton.pressed.connect(_on_back_pressed)
 	
-	# Update progress
-	var progress = ProgressManager.get_chapter_progress(chapter_number)
-	progress_bar.value = progress
-	progress_label.text = "Progress: %.1f%%" % progress
+	# Get current chapter from ProgressManager1
+	if has_node("/root/ProgressManager1"):
+		var chapter_num = ProgressManager1.progress_data["current_chapter"]
+		$Container/Header/ChapterTitle.text = "Chapter %d: Loading..." % chapter_num
+		
+		# Update progress
+		var progress = ProgressManager1.get_chapter_progress(chapter_num)
+		$Container/Header/ProgressBar.value = progress
+		$Container/Header/ProgressLabel.text = "%.0f%%" % progress
+	
+	# Setup subunit buttons
+	setup_subunit_buttons()
+
+func setup_subunit_buttons():
+	var subunits_list = $Container/CenterContainer/SubunitsList
 	
 	# Clear existing buttons
 	for child in subunits_list.get_children():
 		child.queue_free()
 	
-	# Create subunit buttons
-	for i in range(subunits.size()):
+	# Create 8 subunit buttons
+	var subunit_names = [
+		"1.1: Welcome to AI World",
+		"1.2: What We'll Learn",
+		"1.3: Thinking Machines",
+		"1.4: Activity: Find the AI",
+		"1.5: Activity: Robot Friends",
+		"1.6: AI in Pakistan",
+		"1.7: Quiz: AI Detective",
+		"1.8: Great Start! What's Next?"
+	]
+	
+	for i in range(8):
 		var button = Button.new()
-		button.text = subunits[i]
+		button.name = "SubunitButton%d" % (i + 1)
+		button.text = subunit_names[i]
 		button.custom_minimum_size = Vector2(400, 60)
-		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		button.pressed.connect(_on_subunit_pressed.bind(i + 1))
-		
-		# Style based on completion
-		if ProgressManager.is_subunit_completed(chapter_number, i + 1):
-			button.add_theme_color_override("font_color", Color.GREEN)
-			button.text += " ✓"
-		
 		button.add_theme_font_size_override("font_size", 18)
+		button.pressed.connect(_on_subunit_pressed.bind(i + 1))
 		subunits_list.add_child(button)
+		
+		# Show completion status
+		if has_node("/root/ProgressManager1"):
+			var chapter_num = ProgressManager1.progress_data["current_chapter"]
+			if ProgressManager1.is_subunit_completed(chapter_num, i + 1):
+				button.add_theme_color_override("font_color", Color.GREEN)
+				button.text += " ✓"
 
 func _on_subunit_pressed(subunit_number: int):
-	print("Starting subunit %d.%d" % [chapter_number, subunit_number])
+	print("Subunit %d selected" % subunit_number)
 	
-	# Save which subunit we're starting
-	ProgressManager.start_subunit(chapter_number, subunit_number)
+	# Start this subunit
+	if has_node("/root/ProgressManager1"):
+		var chapter_num = ProgressManager1.progress_data["current_chapter"]
+		ProgressManager1.start_subunit(chapter_num, subunit_number)
 	
-	# Load the subunit scene
-	# In practice, you'd have different scenes for different subunit types
-	_load_subunit_scene(chapter_number, subunit_number)
-
-func _load_subunit_scene(chapter: int, subunit: int):
-	# Determine scene type based on subunit number
-	var scene_path = ""
-	
-	match subunit:
-		1, 2, 3, 6, 8:  # Theory/Introduction/Summary
-			scene_path = "res://scenes/TheoryScene.tscn"
-		4, 5:  # Activities
-			scene_path = "res://scenes/ActivityScene.tscn"
-		7:  # Quiz
-			scene_path = "res://scenes/QuizScene.tscn"
-		_:
-			scene_path = "res://scenes/TheoryScene.tscn"
-	
-	get_tree().change_scene_to_file(scene_path)
+	# Determine which scene to load
+	if subunit_number in [1, 2, 3, 6, 8]:  # Theory
+		get_tree().change_scene_to_file("res://scenes/TheoryScene.tscn")
+	elif subunit_number in [4, 5]:  # Activity
+		get_tree().change_scene_to_file("res://scenes/ActivityScene.tscn")
+	elif subunit_number == 7:  # Quiz
+		get_tree().change_scene_to_file("res://scenes/QuizScene.tscn")
 
 func _on_back_pressed():
-	# Go back to main menu
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")

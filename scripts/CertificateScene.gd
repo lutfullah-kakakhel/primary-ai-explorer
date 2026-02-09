@@ -1,46 +1,32 @@
 extends Control
-
-@onready var student_name_label = $Container/Certificate/StudentName
-@onready var date_label = $Container/Certificate/DateLabel
-@onready var score_label = $Container/Certificate/ScoreLabel
-@onready var share_button = $Container/Footer/ShareButton
-@onready var home_button = $Container/Footer/HomeButton
+# CertificateScene.gd - Completion certificate
 
 func _ready():
-	share_button.pressed.connect(_on_share_pressed)
-	home_button.pressed.connect(_on_home_pressed)
-	display_certificate()
+	$Container/Footer/ShareButton.pressed.connect(_on_share_pressed)
+	$Container/Footer/HomeButton.pressed.connect(_on_home_pressed)
+	
+	# Update certificate info
+	update_certificate()
 
-func display_certificate():
-	# Get student name (in a real app, this would be saved)
-	var student_name = "AI Explorer"  # Default, can be customized
+func update_certificate():
+	# Get current date
+	var date = Time.get_date_string_from_system()
+	$Container/Certificate/DateLabel.text = "Date: %s" % date
 	
-	# Get completion data
-	var total_score = ProgressManager.get_total_score()
-	var completed_chapters = ProgressManager.get_completed_chapters_count()
-	var progress = ProgressManager.get_total_progress()
-	
-	# Set certificate text
-	student_name_label.text = student_name
-	date_label.text = "Date: %s" % Time.get_date_string_from_system()
-	score_label.text = "Completed %d/6 Chapters\nScore: %d points\nProgress: %.1f%%" % [
-		completed_chapters, 
-		total_score, 
-		progress
-	]
+	# Get progress info if available
+	if has_node("/root/ProgressManager1"):
+		var total_score = ProgressManager1.get_total_score()
+		var completed = ProgressManager1.get_completed_chapters_count()
+		var progress = ProgressManager1.get_total_progress()
+		
+		$Container/Certificate/ScoreLabel.text = "Score: %d\nCompleted: %d/6 Chapters\nProgress: %.1f%%" % [
+			total_score, completed, progress
+		]
+	else:
+		$Container/Certificate/ScoreLabel.text = "Complete all chapters to earn your certificate!"
 
 func _on_share_pressed():
-	# Share certificate (simplified - in real app, save as image)
-	print("Certificate shared! (This would save as image in real app)")
-	
-	var share_label = Label.new()
-	share_label.text = "Certificate saved to device!"
-	share_label.add_theme_font_size_override("font_size", 20)
-	share_label.add_theme_color_override("font_color", Color.GREEN)
-	$Container.add_child(share_label)
-	
-	await get_tree().create_timer(2.0).timeout
-	share_label.queue_free()
+	print("Certificate saved!")
 
 func _on_home_pressed():
 	get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")
