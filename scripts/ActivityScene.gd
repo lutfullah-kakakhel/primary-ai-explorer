@@ -7,8 +7,9 @@ func _ready():
 	
 	# Set title
 	if has_node("/root/ProgressManager1"):
-		var chapter = ProgressManager1.progress_data["current_chapter"]
-		var subunit = ProgressManager1.progress_data["current_subunit"]
+        var pm = get_node("/root/ProgressManager1")
+		var chapter = get_node("/root/ProgressManager1").progress_data["current_chapter"]
+		var subunit = get_node("/root/ProgressManager1").progress_data["current_subunit"]
 		$Container/Header/ActivityTitle.text = "Chapter %d.%d: Activity" % [chapter, subunit]
 
 func _on_back_pressed():
@@ -17,9 +18,10 @@ func _on_back_pressed():
 func _on_submit_pressed():
 	# Mark as completed
 	if has_node("/root/ProgressManager1"):
-		var chapter = ProgressManager1.progress_data["current_chapter"]
-		var subunit = ProgressManager1.progress_data["current_subunit"]
-		ProgressManager1.complete_subunit(chapter, subunit)
+        var pm = get_node("/root/ProgressManager1")
+		var chapter = get_node("/root/ProgressManager1").progress_data["current_chapter"]
+		var subunit = get_node("/root/ProgressManager1").progress_data["current_subunit"]
+		get_node("/root/ProgressManager1").complete_subunit(chapter, subunit)
 	
 	# Show success message
 	$Container/Content/InstructionLabel.text = "Great job! Activity completed!"

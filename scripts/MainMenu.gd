@@ -22,7 +22,9 @@ func _ready():
 	
 	# Load progress if ProgressManager1 exists
 	if has_node("/root/ProgressManager1"):
-		ProgressManager1.load_progress()
+        var pm = get_node("/root/ProgressManager1")
+		var pm = get_node("/root/ProgressManager1")
+		pm.load_progress()
 
 func setup_chapter_buttons():
 	# Clear existing buttons
@@ -49,7 +51,9 @@ func setup_chapter_buttons():
 		
 		# Show completion status if ProgressManager1 exists
 		if has_node("/root/ProgressManager1"):
-			if ProgressManager1.is_chapter_completed(i + 1):
+        var pm = get_node("/root/ProgressManager1")
+			var pm = get_node("/root/ProgressManager1")
+			if pm.is_chapter_completed(i + 1):
 				var checkmark = Label.new()
 				checkmark.text = "✓"
 				checkmark.add_theme_font_size_override("font_size", 24)
@@ -64,7 +68,9 @@ func _on_chapter_pressed(chapter_number: int):
 	
 	# Save current chapter
 	if has_node("/root/ProgressManager1"):
-		ProgressManager1.start_subunit(chapter_number, 1)
+        var pm = get_node("/root/ProgressManager1")
+		var pm = get_node("/root/ProgressManager1")
+		pm.start_subunit(chapter_number, 1)
 	
 	# Load chapter overview scene
 	get_tree().change_scene_to_file("res://scenes/ChapterOverview.tscn")

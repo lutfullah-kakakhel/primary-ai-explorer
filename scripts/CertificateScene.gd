@@ -15,9 +15,10 @@ func update_certificate():
 	
 	# Get progress info if available
 	if has_node("/root/ProgressManager1"):
-		var total_score = ProgressManager1.get_total_score()
-		var completed = ProgressManager1.get_completed_chapters_count()
-		var progress = ProgressManager1.get_total_progress()
+        var pm = get_node("/root/ProgressManager1")
+		var total_score = get_node("/root/ProgressManager1").get_total_score()
+		var completed = get_node("/root/ProgressManager1").get_completed_chapters_count()
+		var progress = get_node("/root/ProgressManager1").get_total_progress()
 		
 		$Container/Certificate/ScoreLabel.text = "Score: %d\nCompleted: %d/6 Chapters\nProgress: %.1f%%" % [
 			total_score, completed, progress

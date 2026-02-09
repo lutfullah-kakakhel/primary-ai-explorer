@@ -6,11 +6,12 @@ func _ready():
 	
 	# Get current chapter from ProgressManager1
 	if has_node("/root/ProgressManager1"):
-		var chapter_num = ProgressManager1.progress_data["current_chapter"]
+        var pm = get_node("/root/ProgressManager1")
+		var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
 		$Container/Header/ChapterTitle.text = "Chapter %d: Loading..." % chapter_num
 		
 		# Update progress
-		var progress = ProgressManager1.get_chapter_progress(chapter_num)
+		var progress = get_node("/root/ProgressManager1").get_chapter_progress(chapter_num)
 		$Container/Header/ProgressBar.value = progress
 		$Container/Header/ProgressLabel.text = "%.0f%%" % progress
 	
@@ -47,8 +48,9 @@ func setup_subunit_buttons():
 		
 		# Show completion status
 		if has_node("/root/ProgressManager1"):
-			var chapter_num = ProgressManager1.progress_data["current_chapter"]
-			if ProgressManager1.is_subunit_completed(chapter_num, i + 1):
+        var pm = get_node("/root/ProgressManager1")
+			var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
+			if get_node("/root/ProgressManager1").is_subunit_completed(chapter_num, i + 1):
 				button.add_theme_color_override("font_color", Color.GREEN)
 				button.text += " ✓"
 
@@ -57,8 +59,9 @@ func _on_subunit_pressed(subunit_number: int):
 	
 	# Start this subunit
 	if has_node("/root/ProgressManager1"):
-		var chapter_num = ProgressManager1.progress_data["current_chapter"]
-		ProgressManager1.start_subunit(chapter_num, subunit_number)
+        var pm = get_node("/root/ProgressManager1")
+		var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
+		get_node("/root/ProgressManager1").start_subunit(chapter_num, subunit_number)
 	
 	# Determine which scene to load
 	if subunit_number in [1, 2, 3, 6, 8]:  # Theory
