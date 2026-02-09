@@ -20,11 +20,20 @@ config/icon="res://icon.svg"
 ProgressManager1="*uid://cv7lxiucswnek"
 SettingManager1="*uid://mw1deyuu6hu2"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
+window/size/window_width_override=720
+window/size/window_height_override=1280
 window/stretch/mode="canvas_items"
+window/position/screen="primary"
+window/position/x=0
+window/position/y=0
 
 [physics]
 
@@ -33,17 +42,3 @@ window/stretch/mode="canvas_items"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-
-[debug]
-settings/stdout/print_fps=true
-
-[display]
-window/size/viewport_width=720
-window/size/viewport_height=1280
-window/size/window_width_override=720
-window/size/window_height_override=1280
-window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
-window/position/screen="primary"
-window/position/x=0
-window/position/y=0

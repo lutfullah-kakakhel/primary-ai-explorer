@@ -1,31 +1,48 @@
 extends Control
-# ChapterOverview.gd - Shows all sub-units for a chapter
+# ChapterOverview.gd - Self-creating chapter overview
 
 func _ready():
-	$Container/Footer/BackButton.pressed.connect(_on_back_pressed)
+	print("📖 Chapter Overview")
+	create_ui()
 	
-	# Get current chapter from ProgressManager1
+	# Get current chapter
 	if has_node("/root/ProgressManager1"):
-        var pm = get_node("/root/ProgressManager1")
-		var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
-		$Container/Header/ChapterTitle.text = "Chapter %d: Loading..." % chapter_num
-		
-		# Update progress
-		var progress = get_node("/root/ProgressManager1").get_chapter_progress(chapter_num)
-		$Container/Header/ProgressBar.value = progress
-		$Container/Header/ProgressLabel.text = "%.0f%%" % progress
-	
-	# Setup subunit buttons
-	setup_subunit_buttons()
+		var pm = get_node("/root/ProgressManager1")
+		update_chapter_info(pm.progress_data["current_chapter"])
 
-func setup_subunit_buttons():
-	var subunits_list = $Container/CenterContainer/SubunitsList
-	
-	# Clear existing buttons
-	for child in subunits_list.get_children():
+func create_ui():
+	# Clear existing
+	for child in get_children():
 		child.queue_free()
 	
-	# Create 8 subunit buttons
+	# Background
+	var bg = ColorRect.new()
+	bg.color = Color(0.95, 0.95, 0.98)
+	bg.size = size
+	add_child(bg)
+	
+	# Back button
+	var back_btn = Button.new()
+	back_btn.text = "← Back to Menu"
+	back_btn.custom_minimum_size = Vector2(180, 50)
+	back_btn.position = Vector2(20, 20)
+	back_btn.pressed.connect(_on_back_pressed)
+	add_child(back_btn)
+	
+	# Title
+	var title = Label.new()
+	title.name = "ChapterTitle"
+	title.text = "Chapter 1: What is AI?"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 40)
+	title.position = Vector2(0, 100)
+	title.size = Vector2(720, 60)
+	add_child(title)
+	
+	# Create subunit buttons
+	create_subunit_buttons()
+
+func create_subunit_buttons():
 	var subunit_names = [
 		"1.1: Welcome to AI World",
 		"1.2: What We'll Learn",
@@ -39,36 +56,31 @@ func setup_subunit_buttons():
 	
 	for i in range(8):
 		var button = Button.new()
-		button.name = "SubunitButton%d" % (i + 1)
 		button.text = subunit_names[i]
 		button.custom_minimum_size = Vector2(400, 60)
-		button.add_theme_font_size_override("font_size", 18)
+		button.position = Vector2(160, 200 + i * 70)
 		button.pressed.connect(_on_subunit_pressed.bind(i + 1))
-		subunits_list.add_child(button)
-		
-		# Show completion status
-		if has_node("/root/ProgressManager1"):
-        var pm = get_node("/root/ProgressManager1")
-			var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
-			if get_node("/root/ProgressManager1").is_subunit_completed(chapter_num, i + 1):
-				button.add_theme_color_override("font_color", Color.GREEN)
-				button.text += " ✓"
+		add_child(button)
 
-func _on_subunit_pressed(subunit_number: int):
-	print("Subunit %d selected" % subunit_number)
+func update_chapter_info(chapter_num: int):
+	var title = get_node_or_null("ChapterTitle")
+	if title:
+		title.text = "Chapter %d" % chapter_num
+
+func _on_subunit_pressed(subunit_num: int):
+	print("Subunit %d selected" % subunit_num)
 	
-	# Start this subunit
 	if has_node("/root/ProgressManager1"):
-        var pm = get_node("/root/ProgressManager1")
-		var chapter_num = get_node("/root/ProgressManager1").progress_data["current_chapter"]
-		get_node("/root/ProgressManager1").start_subunit(chapter_num, subunit_number)
+		var pm = get_node("/root/ProgressManager1")
+		var chapter = pm.progress_data["current_chapter"]
+		pm.start_subunit(chapter, subunit_num)
 	
 	# Determine which scene to load
-	if subunit_number in [1, 2, 3, 6, 8]:  # Theory
+	if subunit_num in [1, 2, 3, 6, 8]:
 		get_tree().change_scene_to_file("res://scenes/TheoryScene.tscn")
-	elif subunit_number in [4, 5]:  # Activity
+	elif subunit_num in [4, 5]:
 		get_tree().change_scene_to_file("res://scenes/ActivityScene.tscn")
-	elif subunit_number == 7:  # Quiz
+	elif subunit_num == 7:
 		get_tree().change_scene_to_file("res://scenes/QuizScene.tscn")
 
 func _on_back_pressed():

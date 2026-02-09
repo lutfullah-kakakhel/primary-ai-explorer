@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dcoa8107koy0t"]
+
+[ext_resource type="Script" uid="uid://cv7lxiucswnek" path="res://scripts/ProgressManager.gd" id="1_7762w"]
+
+[node name="ProgressManager" type="Node" unique_id=1672457670]
+script = ExtResource("1_7762w")

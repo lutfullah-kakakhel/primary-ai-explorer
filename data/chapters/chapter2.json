@@ -1,0 +1,54 @@
+{
+  "chapterId": 2,
+  "title": "Sorting It Out",
+  "lessons": [
+    {
+      "id": "2.1",
+      "title": "Lesson 1",
+      "scene": "res://scenes/chapters/chapter2/lesson1.tscn",
+      "theory": "res://data/theory/ch2_lesson1.json",
+      "activity": "res://data/activities/ch2_activity1.json",
+      "quiz": "res://data/quizzes/ch2_quiz1.json"
+    },
+    {
+      "id": "2.2",
+      "title": "Lesson 2",
+      "scene": "res://scenes/chapters/chapter2/lesson2.tscn",
+      "theory": "res://data/theory/ch2_lesson2.json",
+      "activity": "res://data/activities/ch2_activity2.json",
+      "quiz": "res://data/quizzes/ch2_quiz2.json"
+    },
+    {
+      "id": "2.3",
+      "title": "Lesson 3",
+      "scene": "res://scenes/chapters/chapter2/lesson3.tscn",
+      "theory": "res://data/theory/ch2_lesson3.json",
+      "activity": "res://data/activities/ch2_activity3.json",
+      "quiz": "res://data/quizzes/ch2_quiz3.json"
+    },
+    {
+      "id": "2.4",
+      "title": "Lesson 4",
+      "scene": "res://scenes/chapters/chapter2/lesson4.tscn",
+      "theory": "res://data/theory/ch2_lesson4.json",
+      "activity": "res://data/activities/ch2_activity4.json",
+      "quiz": "res://data/quizzes/ch2_quiz4.json"
+    },
+    {
+      "id": "2.5",
+      "title": "Lesson 5",
+      "scene": "res://scenes/chapters/chapter2/lesson5.tscn",
+      "theory": "res://data/theory/ch2_lesson5.json",
+      "activity": "res://data/activities/ch2_activity5.json",
+      "quiz": "res://data/quizzes/ch2_quiz5.json"
+    },
+    {
+      "id": "2.6",
+      "title": "Lesson 6",
+      "scene": "res://scenes/chapters/chapter2/lesson6.tscn",
+      "theory": "res://data/theory/ch2_lesson6.json",
+      "activity": "res://data/activities/ch2_activity6.json",
+      "quiz": "res://data/quizzes/ch2_quiz6.json"
+    }
+  ]
+}

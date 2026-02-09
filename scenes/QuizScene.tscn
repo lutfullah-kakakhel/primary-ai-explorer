@@ -1,5 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ck2q6yr56bcsx"]
 
-[node name="QuizScene" type="Control" unique_id=1133159100]
+[ext_resource type="Script" uid="uid://bck7liea546wa" path="res://scripts/QuizScene.gd" id="1_yvr4a"]
+
+[node name="QuizScene" type="Control" unique_id=1259066188]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_yvr4a")

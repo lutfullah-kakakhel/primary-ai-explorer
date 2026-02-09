@@ -1,5 +1,5 @@
 [gd_scene format=3]
 
-[node name="ActivityScene" type="Control" unique_id=1171560564]
+[node name="ActivityScene" type="Control" unique_id=685167729]
 layout_mode = 3
 anchors_preset = 0

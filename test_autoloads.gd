@@ -10,6 +10,7 @@ func _ready():
 	
 	if has_node("/root/ProgressManager1"):
         var pm = get_node("/root/ProgressManager1")
+        var pm = get_node("/root/ProgressManager1")
 		print("ProgressManager1 functions work:")
 		print("  - get_total_score():", get_node("/root/ProgressManager1").get_total_score())
 		print("  - get_completed_chapters_count():", get_node("/root/ProgressManager1").get_completed_chapters_count())

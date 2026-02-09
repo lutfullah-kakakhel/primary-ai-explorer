@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "title": "Thinking Tools Explorer",
+    "grade": "Grade 1",
+    "version": "1.0.0",
+    "total_chapters": 6,
+    "total_lessons": 36
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Patterns Everywhere",
+      "color": "#4CAF50",
+      "lessons": 6
+    },
+    {
+      "id": 2,
+      "title": "Sorting It Out",
+      "color": "#2196F3",
+      "lessons": 6
+    },
+    {
+      "id": 3,
+      "title": "Step-by-Step",
+      "color": "#FF9800",
+      "lessons": 6
+    },
+    {
+      "id": 4,
+      "title": "Clear Instructions",
+      "color": "#9C27B0",
+      "lessons": 6
+    },
+    {
+      "id": 5,
+      "title": "Finding Solutions",
+      "color": "#F44336",
+      "lessons": 6
+    },
+    {
+      "id": 6,
+      "title": "Creating Together",
+      "color": "#00BCD4",
+      "lessons": 6
+    }
+  ]
+}

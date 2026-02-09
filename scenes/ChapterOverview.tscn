@@ -1,5 +1,5 @@
 [gd_scene format=3]
 
-[node name="ChapterOverview" type="Control" unique_id=92480328]
+[node name="ChapterOverview" type="Control" unique_id=1303200007]
 layout_mode = 3
 anchors_preset = 0

@@ -1,0 +1,54 @@
+{
+  "chapterId": 4,
+  "title": "Clear Instructions",
+  "lessons": [
+    {
+      "id": "4.1",
+      "title": "Lesson 1",
+      "scene": "res://scenes/chapters/chapter4/lesson1.tscn",
+      "theory": "res://data/theory/ch4_lesson1.json",
+      "activity": "res://data/activities/ch4_activity1.json",
+      "quiz": "res://data/quizzes/ch4_quiz1.json"
+    },
+    {
+      "id": "4.2",
+      "title": "Lesson 2",
+      "scene": "res://scenes/chapters/chapter4/lesson2.tscn",
+      "theory": "res://data/theory/ch4_lesson2.json",
+      "activity": "res://data/activities/ch4_activity2.json",
+      "quiz": "res://data/quizzes/ch4_quiz2.json"
+    },
+    {
+      "id": "4.3",
+      "title": "Lesson 3",
+      "scene": "res://scenes/chapters/chapter4/lesson3.tscn",
+      "theory": "res://data/theory/ch4_lesson3.json",
+      "activity": "res://data/activities/ch4_activity3.json",
+      "quiz": "res://data/quizzes/ch4_quiz3.json"
+    },
+    {
+      "id": "4.4",
+      "title": "Lesson 4",
+      "scene": "res://scenes/chapters/chapter4/lesson4.tscn",
+      "theory": "res://data/theory/ch4_lesson4.json",
+      "activity": "res://data/activities/ch4_activity4.json",
+      "quiz": "res://data/quizzes/ch4_quiz4.json"
+    },
+    {
+      "id": "4.5",
+      "title": "Lesson 5",
+      "scene": "res://scenes/chapters/chapter4/lesson5.tscn",
+      "theory": "res://data/theory/ch4_lesson5.json",
+      "activity": "res://data/activities/ch4_activity5.json",
+      "quiz": "res://data/quizzes/ch4_quiz5.json"
+    },
+    {
+      "id": "4.6",
+      "title": "Lesson 6",
+      "scene": "res://scenes/chapters/chapter4/lesson6.tscn",
+      "theory": "res://data/theory/ch4_lesson6.json",
+      "activity": "res://data/activities/ch4_activity6.json",
+      "quiz": "res://data/quizzes/ch4_quiz6.json"
+    }
+  ]
+}

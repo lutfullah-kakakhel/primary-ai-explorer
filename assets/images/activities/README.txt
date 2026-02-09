@@ -1,0 +1,1 @@
+Add PNG/JPEG images for activities here

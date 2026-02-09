@@ -1,0 +1,54 @@
+{
+  "chapterId": 6,
+  "title": "Creating Together",
+  "lessons": [
+    {
+      "id": "6.1",
+      "title": "Lesson 1",
+      "scene": "res://scenes/chapters/chapter6/lesson1.tscn",
+      "theory": "res://data/theory/ch6_lesson1.json",
+      "activity": "res://data/activities/ch6_activity1.json",
+      "quiz": "res://data/quizzes/ch6_quiz1.json"
+    },
+    {
+      "id": "6.2",
+      "title": "Lesson 2",
+      "scene": "res://scenes/chapters/chapter6/lesson2.tscn",
+      "theory": "res://data/theory/ch6_lesson2.json",
+      "activity": "res://data/activities/ch6_activity2.json",
+      "quiz": "res://data/quizzes/ch6_quiz2.json"
+    },
+    {
+      "id": "6.3",
+      "title": "Lesson 3",
+      "scene": "res://scenes/chapters/chapter6/lesson3.tscn",
+      "theory": "res://data/theory/ch6_lesson3.json",
+      "activity": "res://data/activities/ch6_activity3.json",
+      "quiz": "res://data/quizzes/ch6_quiz3.json"
+    },
+    {
+      "id": "6.4",
+      "title": "Lesson 4",
+      "scene": "res://scenes/chapters/chapter6/lesson4.tscn",
+      "theory": "res://data/theory/ch6_lesson4.json",
+      "activity": "res://data/activities/ch6_activity4.json",
+      "quiz": "res://data/quizzes/ch6_quiz4.json"
+    },
+    {
+      "id": "6.5",
+      "title": "Lesson 5",
+      "scene": "res://scenes/chapters/chapter6/lesson5.tscn",
+      "theory": "res://data/theory/ch6_lesson5.json",
+      "activity": "res://data/activities/ch6_activity5.json",
+      "quiz": "res://data/quizzes/ch6_quiz5.json"
+    },
+    {
+      "id": "6.6",
+      "title": "Lesson 6",
+      "scene": "res://scenes/chapters/chapter6/lesson6.tscn",
+      "theory": "res://data/theory/ch6_lesson6.json",
+      "activity": "res://data/activities/ch6_activity6.json",
+      "quiz": "res://data/quizzes/ch6_quiz6.json"
+    }
+  ]
+}
